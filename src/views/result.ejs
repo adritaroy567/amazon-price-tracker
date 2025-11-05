@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Scrape Result</title>
+    <link rel="stylesheet" href="/styles.css" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+  </head>
+  <body>
+    <div class="header-bar">
+      <% if (user) { %>
+      <div class="user-info">
+        <!-- Optional: Show photo if you store it -->
+        <% if (user.photo) { %>
+        <img src="<%= user.photo %>" alt="Avatar" class="avatar" />
+        <% } %>Hi, <%= user.name || user.email %>
+        <a href="/logout" class="logout-btn">Logout</a>
+      </div>
+      <% } else { %>
+      <!-- You can optionally show a login button here as well -->
+      <% } %>
+    </div>
+    <div class="container">
+      <a class="back-link" href="/">&#8592; Go back to all products</a>
+
+      <% if (!result.error) { %>
+      <div class="success-message">&#10003; Product successfully scraped!</div>
+
+      <div class="result-grid">
+        <% if (result.Image) { %>
+        <div class="result-image">
+          <img src="<%= result.Image %>" alt="Product image" />
+        </div>
+        <% } %>
+        <div class="result-details">
+          <h2><%= result.Title %></h2>
+          <table class="result-table">
+            <tr>
+              <th>ASIN</th>
+              <td><%= result.asin || "–" %></td>
+            </tr>
+            <tr>
+              <th>Price</th>
+              <td><%= result.Price %></td>
+            </tr>
+            <tr>
+              <th>Rating</th>
+              <td><%= result.Rating %></td>
+            </tr>
+            <tr>
+              <th>Source URL</th>
+              <td>
+                <a href="<%= url %>" target="_blank" rel="noopener"
+                  >View product</a
+                >
+              </td>
+            </tr>
+          </table>
+        </div>
+      </div>
+      <% } else { %>
+      <div class="error-message"><%= result.error %></div>
+      <% } %>
+    </div>
+  </body>
+</html>

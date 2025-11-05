@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Amazon Price Tracker</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="header-bar">
+      <% if (user) { %>
+      <div class="user-info">
+        <!-- Optional: Show photo if you store it -->
+        <% if (user.photo) { %>
+        <img src="<%= user.photo %>" alt="Avatar" class="avatar" />
+        <% } %>Hi, <%= user.name || user.email %>
+        <a href="/logout" class="logout-btn">Logout</a>
+      </div>
+      <% } else { %>
+      <!-- You can optionally show a login button here as well -->
+      <% } %>
+    </div>
+    <div class="container">
+      <h1 class="fancy-header">Amazon Price Tracker</h1>
+      <form action="/scrape" method="POST">
+        <label for="url">Amazon Product URL</label>
+        <input
+          type="url"
+          id="url"
+          name="url"
+          required
+          placeholder="Paste Amazon link here"
+        />
+        <button type="submit">Get Product Details</button>
+      </form>
+      <h3>Previously Scraped Products</h3>
+      <% if (user) { %>
+      <form method="get" action="/" class="product-search-form">
+        <input
+          type="text"
+          name="search"
+          placeholder="Search products by name..."
+          value="<%= typeof search === 'string' ? search : '' %>"
+          class="product-search-input"
+          autocomplete="off"
+        />
+        <button type="submit" class="product-search-button">Search</button>
+      </form>
+      <% if (allProducts && allProducts.length > 0) { %>
+      <table style="width: 100%; border-collapse: collapse">
+        <thead>
+          <tr style="background: #f0f0f0">
+            <th></th>
+            <th>Title</th>
+            <th>Price</th>
+            <th>Rating</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% allProducts.forEach(p => { %>
+          <tr>
+            <td>
+              <% if (p.image) { %>
+              <img src="<%= p.image %>" alt="Image" style="max-width: 80px" />
+              <% } %>
+            </td>
+            <td title="<%= p.title %>">
+              <a href="/product/<%= p.asin %>">
+                <%= p.title.length > 150 ? p.title.substring(0, 150) + '…' :
+                p.title%>
+              </a>
+            </td>
+            <td><%= p.price %></td>
+            <td><%= p.rating %></td>
+          </tr>
+          <% }) %>
+        </tbody>
+      </table>
+      <% } else { %>
+      <p style="text-align: center">No products found.</p>
+      <% } %> <% } else { %>
+      <!-- Not authenticated: show button -->
+      <div style="text-align: center; margin: 2em 0">
+        <a href="/auth/google" class="google-login-btn">Sign in to view</a>
+      </div>
+      <% } %>
+    </div>
+  </body>
+</html>

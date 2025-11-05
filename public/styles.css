@@ -1,0 +1,300 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial;
+  background: #f7f7f7;
+  margin: 16px;
+}
+
+.fancy-header {
+  color: #FF9800; /* fallback for environments not supporting gradient */
+  font-size: 2em;
+  font-weight: 800;
+  text-align: center;
+  margin: 10px 0 32px 0;
+  background: linear-gradient(90deg, #ffb700 10%, #ff6a00 80%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  text-shadow: 0 2px 10px rgba(255, 183, 0, 0.38), 0 1px 0 #fff, 0 2px 6px #de7500;
+  letter-spacing: 2px;
+  transition: transform 0.15s;
+}
+
+.header-bar {
+  max-width: 1000px;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  padding: 18px 0 0 0;
+  margin: 0 auto;
+  min-height: 32px;
+}
+
+.user-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-right: 6px;
+  border: 1px solid #e0e0e0;
+}
+
+.logout-btn {
+  color: #4285f4;
+  font-weight: 500;
+  text-decoration: none;
+  margin-left: 12px;
+  border: none;
+  background: none;
+  cursor: pointer;
+  transition: color .15s;
+}
+.logout-btn:hover {
+  color: #b71c1c;
+  text-decoration: underline;
+}
+
+.container {
+  max-width: 1000px;
+  margin: 24px auto;
+  background: #fff;
+  padding: 2em;
+  border-radius: 6px;
+  box-shadow: 0 2px 8px #aaa;
+  box-sizing: border-box;
+}
+
+h2 {
+  text-align: center;
+}
+
+.product-title {
+  text-align: left;
+}
+
+.back-link {
+  display: block;
+  text-align: center;
+  margin-bottom: 16px;
+}
+
+img {
+  max-width: 100%;
+  border-radius: 6px;
+  height: auto;
+}
+
+.error {
+  color: red;
+}
+
+input[type=url], button {
+  width: 100%;
+  padding: 0.8em;
+  margin: 0.7em 0;
+  font-size: 1em;
+}
+
+button {
+  background: #ffb700;
+  border: none;
+  color: white;
+  font-size: 16px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.2s;
+}
+
+/* Button hover effect */
+button:hover, button:focus {
+  background: #ff9800;      /* A slightly darker shade */
+  transform: scale(1.01);   /* Grows a tiny bit */
+  outline: none;
+}
+
+ul {
+  padding: 0;
+  list-style: none;
+}
+
+li {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;      /* Ensures borders are shared for clean look */
+  margin-bottom: 2em;
+}
+
+th, td {
+  padding: 14px 16px;             /* Generous all-side padding for every cell */
+  border: 1px solid #ddd;         /* Subtle border for separation */
+  text-align: left;               /* Align content for readability */
+  vertical-align: middle;
+}
+
+thead th {
+  background-color: #f5f5f5;      /* Soft header background for clarity */
+  font-weight: bold;
+}
+
+tbody tr:nth-child(even) {
+  background-color: #fafbfc;      /* Light zebra striping for rows */
+}
+
+.result-grid {
+  display: flex;
+  flex-direction: row;
+  gap: 2em;
+  align-items: flex-start;
+  margin-top: 14px;
+}
+
+.result-image img {
+  max-width: 160px;
+  border-radius: 8px;
+  box-shadow: 0 2px 10px #eee;
+}
+
+.result-details {
+  flex: 1;
+}
+
+.result-table {
+  width: 100%;
+  margin-top: 0.5em;
+  border-collapse: collapse;
+}
+
+.result-table th,
+.result-table td {
+  padding: 10px;
+  border-bottom: 1px solid #eee;
+  text-align: left;
+  font-size: 1em;
+}
+
+.result-table th {
+  width: 110px;
+  background: #fafbfc;
+}
+
+.success-message {
+  color: #087220;
+  background: #eafbe2;
+  border: 1px solid #bde5b8;
+  font-weight: bold;
+  padding: 12px;
+  border-radius: 4px;
+  text-align: center;
+  margin-bottom: 16px;
+}
+
+.error-message {
+  color: #b71c1c;
+  background: #fee;
+  border: 1px solid #f99;
+  font-weight: bold;
+  padding: 12px;
+  border-radius: 4px;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.google-login-btn {
+  display: inline-block;
+  padding: 12px 30px;
+  background: #4285f4;
+  color: #fff;
+  border: none;
+  border-radius: 22px;
+  font-size: 1em;
+  margin: 18px 0;
+  text-decoration: none;
+  transition: background .18s;
+}
+
+.google-login-btn:hover {
+  background: #3367d6;
+}
+
+.product-search-form {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  column-gap: 8px;
+  margin-bottom: 1em;
+  flex-wrap: wrap;
+}
+
+.product-search-input {
+  flex: 1;
+  padding: 10px; 
+  font-size: 1.08em; 
+  border-radius: 4px; 
+  border:1px solid #ddd; 
+  margin-right: 8px;
+}
+
+.product-search-button {
+  width: 100px;
+  background: #ffb700;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  padding: 9px 22px;
+  font-size: 1em;
+  cursor: pointer;
+  transition: background .15s;
+}
+
+.product-search-button:hover {
+  background: #ff9800;
+}
+
+@media (max-width: 700px) {
+  .result-grid {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 1em;
+  }
+  .result-image img {
+    margin: 0 auto;
+    display: block;
+  }
+}
+
+@media (max-width: 500px) {
+  .container {
+    padding: 1em;
+  }
+  h2, h3 {
+    font-size: 1.2em;
+  }
+  input[type=url], button {
+    font-size: 0.95em;
+    padding: 0.7em;
+  }
+  li {
+    font-size: 0.98em;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
+}

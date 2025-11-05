@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Product Details: <%= product.title %></title>
+    <link rel="stylesheet" href="/styles.css" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  </head>
+
+  <body>
+    <div class="header-bar">
+      <% if (user) { %>
+      <div class="user-info">
+        <!-- Optional: Show photo if you store it -->
+        <% if (user.photo) { %>
+        <img src="<%= user.photo %>" alt="Avatar" class="avatar" />
+        <% } %>Hi, <%= user.name || user.email %>
+        <a href="/logout" class="logout-btn">Logout</a>
+      </div>
+      <% } else { %>
+      <!-- You can optionally show a login button here as well -->
+      <% } %>
+    </div>
+    <div class="container">
+      <a href="/" style="text-decoration: none; color: #333"
+        >&larr; Back to all products</a
+      >
+      <h2 class="product-title"><%= product.title %></h2>
+      <p><strong>ASIN:</strong> <%= product.asin %></p>
+      <% if (product.image) { %>
+      <img
+        src="<%= product.image %>"
+        alt="Product image"
+        style="max-width: 220px; margin-bottom: 16px"
+      />
+      <% } %>
+      <table>
+        <tr>
+          <th>Price</th>
+          <td><%= product.price %></td>
+        </tr>
+        <tr>
+          <th>Rating</th>
+          <td><%= product.rating %></td>
+        </tr>
+        <tr>
+          <th>Last Scraped At</th>
+          <td><%= product.scraped_at.toLocaleString() %></td>
+        </tr>
+        <tr>
+          <th>Submitted URLs</th>
+          <td>
+            <ul>
+              <% (product.urls || []).forEach(function(link, idx) { %>
+              <li>
+                <a href="<%= link %>" target="_blank" rel="noopener">
+                  URL <%= idx + 1 %>
+                </a>
+              </li>
+              <% }) %>
+            </ul>
+          </td>
+        </tr>
+      </table>
+      <canvas id="priceHistoryChart"></canvas>
+    </div>
+  </body>
+
+  <script>
+    fetch("/product/<%= product.asin %>/price-history")
+      .then((res) => res.json())
+      .then((data) => {
+        const labels = data.map((entry) =>
+          new Date(entry.recorded_at).toLocaleString()
+        )
+        const prices = data.map((entry) =>
+          parseFloat(entry.price.replace(/[^0-9.]/g, ""))
+        )
+
+        new Chart(document.getElementById("priceHistoryChart"), {
+          type: "line",
+          data: {
+            labels,
+            datasets: [
+              {
+                label: "Price History",
+                data: prices,
+                fill: true, // <--- This creates an Area Plot!
+                borderColor: "#ffb700",
+                backgroundColor: "rgba(255,183,0,0.2)",
+                tension: 0.4,
+              },
+            ],
+          },
+          options: {
+            scales: {
+              x: { title: { display: true, text: "Time" } },
+              y: { title: { display: true, text: "Price" } },
+            },
+          },
+        })
+      })
+  </script>
+</html>
